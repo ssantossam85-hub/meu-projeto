@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio de [O Seu Nome]</title>
+  <meta name="description" content="Portfólio de formação, competências e experiência profissional.">
+  <style>
+    /* ===== CORES: altere aqui para mudar o aspeto ===== */
+    :root {
+      --fundo: #f6f7f9;
+      --cartao: #ffffff;
+      --texto: #1d2430;
+      --suave: #5b6575;
+      --destaque: #1f5fbf;
+      --sobre-destaque: #ffffff;
+      --linha: #dde2ea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fundo: #11151c;
+        --cartao: #1a202a;
+        --texto: #e8ecf2;
+        --suave: #a3adbd;
+        --destaque: #7fb0ff;
+        --sobre-destaque: #0d1522;
+        --linha: #2c3442;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+    .contentor { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--cartao);
+      border-bottom: 1px solid var(--linha);
+    }
+    nav .contentor { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 10px; padding-bottom: 10px; }
+    nav a {
+      color: var(--texto); text-decoration: none;
+      padding: 6px 12px; border-radius: 6px; font-size: .95rem;
+    }
+    nav a:hover, nav a:focus-visible { background: var(--destaque); color: var(--sobre-destaque); }
+
+    header { padding: 72px 0 56px; }
+    header h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; }
+    header p { color: var(--suave); font-size: 1.15rem; margin: 12px 0 24px; max-width: 60ch; }
+
+    .botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+    .botao {
+      display: inline-block; cursor: pointer;
+      padding: 10px 18px; border-radius: 8px;
+      border: 2px solid var(--destaque);
+      background: transparent; color: var(--destaque);
+      font: inherit; font-weight: 600; text-decoration: none;
+    }
+    .botao.principal, .botao.ativo, .botao:hover { background: var(--destaque); color: var(--sobre-destaque); }
+
+    section { padding: 48px 0; border-top: 1px solid var(--linha); scroll-margin-top: 110px; }
+    h2 { margin-bottom: 20px; font-size: 1.6rem; }
+
+    .grelha { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .cartao {
+      background: var(--cartao); border: 1px solid var(--linha);
+      border-radius: 10px; padding: 20px;
+    }
+    .cartao h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .meta { color: var(--suave); font-size: .9rem; margin-bottom: 10px; }
+    .cartao ul { padding-left: 18px; }
+    .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .etiquetas span {
+      border: 1px solid var(--linha); border-radius: 20px;
+      padding: 2px 10px; font-size: .82rem;
+    }
+    .filtros { margin-bottom: 20px; }
+    [hidden] { display: none !important; }
+
+    .cronologia { border-left: 3px solid var(--destaque); padding-left: 20px; display: grid; gap: 16px; }
+
+    .voltar { margin-top: 24px; }
+    footer { padding: 32px 0; color: var(--suave); text-align: center; border-top: 1px solid var(--linha); }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="Navegação principal">
+    <div class="contentor">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre mim</a>
+      <a href="#formacao">Formação</a>
+      <a href="#competencias">Competências</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+
+  <main class="contentor">
+
+    <!-- ===== INÍCIO ===== -->
+    <header id="inicio">
+      <h1>Portfólio de [O Seu Nome]</h1>
+      <p>[A sua área ou função]. Aqui reúno o conhecimento adquirido em cursos de formação e a minha experiência profissional.</p>
+      <div class="botoes">
+        <a class="botao principal" href="#formacao">Ver formação</a>
+        <a class="botao" href="#experiencia">Ver experiência</a>
+        <a class="botao" href="#contacto">Contactar</a>
+      </div>
+    </header>
+
+    <!-- ===== SOBRE MIM ===== -->
+    <section id="sobre">
+      <h2>Sobre mim</h2>
+      <p>[Escreva 3 ou 4 frases sobre si: o seu percurso, os seus interesses e os seus objetivos profissionais.]</p>
+    </section>
+
+    <!-- ===== FORMAÇÃO ===== -->
+    <section id="formacao">
+      <h2>Cursos de formação</h2>
+
+      <!-- O data-filtro de cada botão tem de ser igual ao data-area dos cursos -->
+      <div class="botoes filtros">
+        <button type="button" class="botao ativo" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="botao" data-filtro="informatica" aria-pressed="false">Informática</button>
+        <button type="button" class="botao" data-filtro="gestao" aria-pressed="false">Gestão</button>
+        <button type="button" class="botao" data-filtro="linguas" aria-pressed="false">Línguas</button>
+      </div>
+
+      <div class="grelha">
+        <!-- Para adicionar um curso, copie um bloco <article> completo -->
+        <article class="cartao curso" data-area="informatica">
+          <h3>[Nome do curso]</h3>
+          <p class="meta">[Entidade formadora] · [Ano] · [N.º de horas]</p>
+          <p><strong>O que aprendi:</strong></p>
+          <ul>
+            <li>[Conhecimento 1]</li>
+            <li>[Conhecimento 2]</li>
+          </ul>
+          <div class="etiquetas"><span>[Ferramenta]</span><span>[Tema]</span></div>
+          <!-- Certificado (opcional): retire os comentários e indique o ficheiro
+          <p class="voltar"><a class="botao" href="certificados/curso1.pdf" target="_blank">Ver certificado</a></p>
+          -->
+        </article>
+
+        <article class="cartao curso" data-area="gestao">
+          <h3>[Nome do curso]</h3>
+          <p class="meta">[Entidade formadora] · [Ano] · [N.º de horas]</p>
+          <p><strong>O que aprendi:</strong></p>
+          <ul>
+            <li>[Conhecimento 1]</li>
+            <li>[Conhecimento 2]</li>
+          </ul>
+          <div class="etiquetas"><span>[Ferramenta]</span><span>[Tema]</span></div>
+        </article>
+
+        <article class="cartao curso" data-area="linguas">
+          <h3>[Nome do curso]</h3>
+          <p class="meta">[Entidade formadora] · [Ano] · [N.º de horas]</p>
+          <p><strong>O que aprendi:</strong></p>
+          <ul>
+            <li>[Conhecimento 1]</li>
+            <li>[Conhecimento 2]</li>
+          </ul>
+          <div class="etiquetas"><span>[Língua]</span><span>[Nível]</span></div>
+        </article>
+      </div>
+      <p class="voltar"><a class="botao" href="#competencias">Seguinte: Competências</a></p>
+    </section>
+
+    <!-- ===== COMPETÊNCIAS ===== -->
+    <section id="competencias">
+      <h2>Competências</h2>
+      <div class="grelha">
+        <div class="cartao">
+          <h3>Técnicas</h3>
+          <div class="etiquetas"><span>[Competência]</span><span>[Competência]</span><span>[Competência]</span></div>
+        </div>
+        <div class="cartao">
+          <h3>Pessoais</h3>
+          <div class="etiquetas"><span>[Competência]</span><span>[Competência]</span><span>[Competência]</span></div>
+        </div>
+        <div class="cartao">
+          <h3>Línguas</h3>
+          <div class="etiquetas"><span>Português: [nível]</span><span>Inglês: [nível]</span></div>
+        </div>
+      </div>
+      <p class="voltar"><a class="botao" href="#experiencia">Seguinte: Experiência</a></p>
+    </section>
+
+    <!-- ===== EXPERIÊNCIA PROFISSIONAL ===== -->
+    <section id="experiencia">
+      <h2>Experiência profissional</h2>
+      <!-- Do mais recente para o mais antigo -->
+      <div class="cronologia">
+        <article class="cartao">
+          <h3>[Função]</h3>
+          <p class="meta">[Empresa] · [Localidade] · [Mês/Ano] – Presente</p>
+          <ul>
+            <li>[Principal responsabilidade]</li>
+            <li>[Resultado ou projeto de destaque]</li>
+          </ul>
+        </article>
+        <article class="cartao">
+          <h3>[Função]</h3>
+          <p class="meta">[Empresa] · [Localidade] · [Mês/Ano] – [Mês/Ano]</p>
+          <ul>
+            <li>[Principal responsabilidade]</li>
+            <li>[Resultado ou projeto de destaque]</li>
+          </ul>
+        </article>
+      </div>
+      <p class="voltar"><a class="botao" href="#contacto">Seguinte: Contacto</a></p>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p>Tem uma proposta ou uma questão? Entre em contacto comigo.</p>
+      <div class="botoes voltar">
+        <a class="botao principal" href="mailto:o-seu-email@exemplo.com">Enviar e-mail</a>
+        <a class="botao" href="https://www.linkedin.com/in/o-seu-utilizador" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="botao" href="https://github.com/o-seu-utilizador" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="voltar"><a class="botao" href="#inicio">↑ Voltar ao início</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="ano"></span> [O Seu Nome]</p>
+  </footer>
+
+  <script>
+    // Ano automático no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // Filtro dos cursos por área
+    const botoes = document.querySelectorAll('[data-filtro]');
+    const cursos = document.querySelectorAll('.curso');
+
+    botoes.forEach(botao => {
+      botao.addEventListener('click', () => {
+        botoes.forEach(b => {
+          b.classList.toggle('ativo', b === botao);
+          b.setAttribute('aria-pressed', b === botao);
+        });
+        const filtro = botao.dataset.filtro;
+        cursos.forEach(curso => {
+          curso.hidden = filtro !== 'todos' && curso.dataset.area !== filtro;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
